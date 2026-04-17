@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción - Primera Mesa Pública 2026 | PAE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2f6b3b; --green-dark: #1f4c29; --green-light: #6aa84f;
+      --gold: #f4b400; --gold-dark: #d99600; --red: #d94b3d;
+      --text: #1a1a1a; --muted: #5c6370; --bg: #f7f6ef;
+      --white: #ffffff; --border: #dde0d5; --radius: 20px;
+      --shadow: 0 16px 48px rgba(0,0,0,.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .topbar { background: var(--green-dark); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar-brand { color: rgba(255,255,255,.65); font-size: .82rem; }
+    .btn-admin {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      color: white; padding: 7px 16px; border-radius: 999px;
+      font-size: .82rem; font-weight: 700; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; text-decoration: none; transition: background .18s;
+    }
+    .btn-admin:hover { background: rgba(255,255,255,.22); }
+    .hero {
+      background: linear-gradient(140deg, #1f4c29 0%, #2f6b3b 55%, #4d8c40 100%);
+      color: white; padding: 60px 24px 50px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 15% 25%, rgba(244,180,0,.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 75%, rgba(255,255,255,.06) 0%, transparent 35%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .badge {
+      display: inline-block; background: rgba(244,180,0,.2); border: 1px solid rgba(244,180,0,.4);
+      color: #ffd54f; padding: 6px 16px; border-radius: 999px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 900; line-height: 1.1; margin-bottom: 14px; }
+    .hero p { font-size: 1.02rem; line-height: 1.7; opacity: .88; max-width: 640px; margin: 0 auto; }
+    .strip { height: 9px; background: linear-gradient(90deg, #1f4c29 0%, #6aa84f 35%, #f4b400 70%, #d94b3d 100%); }
+    .wrap { width: min(960px, calc(100% - 32px)); margin: -22px auto 60px; position: relative; z-index: 2; }
+    .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #e2e0d0; overflow: hidden; }
+    .section { padding: 36px 36px 40px; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; color: var(--green-dark); margin-bottom: 5px; }
+    .section-head p { color: var(--muted); line-height: 1.65; font-size: .97rem; }
+    .info-box {
+      background: #fffbf0; border: 1px solid #f0dfa0; border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0; padding: 14px 18px; margin-bottom: 28px;
+      color: #5a4a1a; font-size: .92rem; line-height: 1.6;
+    }
+    form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    label { font-size: .8rem; font-weight: 700; color: var(--green-dark); letter-spacing: .2px; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: .97rem; font-family: 'DM Sans', sans-serif; color: var(--text);
+      background: #fafaf6; outline: none; transition: border-color .18s, box-shadow .18s;
+    }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(47,107,59,.12); background: var(--white); }
+    input::placeholder { color: #b0b4a8; }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235c6370' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: white; border: none; padding: 15px 32px; border-radius: 14px;
+      font-size: 1rem; font-weight: 700; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(47,107,59,.25); transition: transform .15s, filter .15s;
+    }
+    .btn-submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .helper-text { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .toast {
+      display: none; position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: #1f4c29; color: white; padding: 14px 24px; border-radius: 14px;
+      font-size: .94rem; font-weight: 600; z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .toast.show { display: block; animation: fadeUp .3s ease; }
+    @keyframes fadeUp { from { opacity:0; transform: translateX(-50%) translateY(10px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+    .footer { text-align: center; padding: 20px; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 640px) { form { grid-template-columns: 1fr; } .section { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="topbar-brand">PAE 2026 — Sistema de inscripción</span>
+    <a href="admin.html" class="btn-admin">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Ingresar
+    </a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">Primera Mesa Pública 2026</div>
+      <h1>Inscripción a Primera Mesa Pública PAE</h1>
+      <p>Un espacio de participación para fortalecer el diálogo, la transparencia y el seguimiento al Programa de Alimentación Escolar — PAE.</p>
+    </div>
+  </header>
+  <div class="strip"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="section">
+        <div class="section-head">
+          <h2>Formulario de inscripción</h2>
+          <p>Complete la información solicitada para participar en la Primera Mesa Pública 2026.</p>
+        </div>
+        <div class="info-box">
+          <strong>Participa y haz parte de este encuentro.</strong><br>
+          La mesa pública del PAE promueve la participación de la comunidad educativa y fortalece el compromiso con la alimentación escolar de niños, niñas y adolescentes.
+        </div>
+        <form id="registroForm">
+          <div class="field">
+            <label for="nombres">Nombres</label>
+            <input type="text" id="nombres" placeholder="Ingrese sus nombres" required />
+          </div>
+          <div class="field">
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" placeholder="Ingrese sus apellidos" required />
+          </div>
+          <div class="field">
+            <label for="cedula">Número de cédula</label>
+            <input type="text" id="cedula" inputmode="numeric" placeholder="Ingrese su número de cédula" required />
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" placeholder="ejemplo@correo.com" required />
+          </div>
+          <div class="field">
+            <label for="contacto">Número de contacto</label>
+            <input type="text" id="contacto" inputmode="tel" placeholder="Ingrese su número de contacto" required />
+          </div>
+          <div class="field">
+            <label for="rol">Rol / Cargo</label>
+            <input type="text" id="rol" placeholder="Ej: Rector, Docente, Padre de familia..." required />
+          </div>
+          <div class="field">
+            <label for="municipio">Municipio</label>
+            <select id="municipio" required>
+              <option value="" disabled selected>Seleccione su municipio</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-submit" id="btnEnviar">Enviar inscripción</button>
+            <span class="helper-text">Al enviar, será redirigido al video informativo del evento.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">© 2026 Programa de Alimentación Escolar — Sitio de inscripción.</div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxnTRDJzk9S2d9Y9FaXTbEuia4ilt6vQ4sk1oNC4tQy-n3xmkHQ1wc0yk6YKQCvzdKG/exec";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgRf1wnhcjhy9O6W164BfvKRq8v3te1XQ7w4XR2wG4pnyeAoADejHQ7yE4-sFgU47a9frAm_Q8-zxS/pub?gid=0&single=true&output=csv";
+
+    const MUNICIPIOS = ["Abejorral","Abriaquí","Alejandría","Amagá","Amalfi","Andes","Angelópolis","Angostura","Anorí","Anzá","Apartadó","Arboletes","Argelia","Armenia","Barbosa","Bello","Betania","Betulia","Briceño","Buriticá","Cáceres","Caicedo","Caldas","Campamento","Cañasgordas","Caracolí","Caramanta","Carepa","Carolina del Príncipe","Caucasia","Chigorodó","Cisneros","Ciudad Bolívar","Cocorná","Concepción","Concordia","Copacabana","Dabeiba","Donmatías","Ebéjico","El Bagre","El Carmen de Viboral","El Peñol","El Retiro","El Santuario","Entrerríos","Envigado","Fredonia","Frontino","Giraldo","Girardota","Gómez Plata","Granada","Guadalupe","Guarne","Guatapé","Heliconia","Hispania","Itagüí","Ituango","Jardín","Jericó","La Ceja","La Estrella","La Pintada","La Unión","Liborina","Maceo","Marinilla","Medellín","Montebello","Murindó","Mutatá","Nariño","Nechí","Necoclí","Olaya","Peque","Pueblorrico","Puerto Berrío","Puerto Nare","Puerto Triunfo","Remedios","Rionegro","Sabanalarga","Sabaneta","Salgar","San Andrés de Cuerquia","San Carlos","San Francisco","San Jerónimo","San José de la Montaña","San Juan de Urabá","San Luis","San Pedro de los Milagros","San Pedro de Urabá","San Rafael","San Roque","San Vicente Ferrer","Santa Bárbara","Santa Fe de Antioquia","Santa Rosa de Osos","Santo Domingo","Segovia","Sonsón","Sopetrán","Támesis","Tarazá","Tarso","Titiribí","Toledo","Turbo","Uramita","Urrao","Valdivia","Valparaíso","Vegachí","Venecia","Vigía del Fuerte","Yalí","Yarumal","Yolombó","Yondó","Zaragoza"];
+
+    const sel = document.getElementById('municipio');
+    MUNICIPIOS.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; sel.appendChild(o); });
+
+    const form = document.getElementById('registroForm');
+    const btn  = document.getElementById('btnEnviar');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = 'Verificando...';
+
+      const cedula   = document.getElementById('cedula').value.trim();
+      const correo   = document.getElementById('correo').value.trim();
+      const contacto = document.getElementById('contacto').value.trim();
+
+      // Verificar duplicados
+      try {
+        const res = await fetch(CSV_URL);
+        const text = await res.text();
+        const lines = text.trim().split('\n');
+        if (lines.length > 1) {
+          const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim());
+          const iCed = headers.findIndex(h => h === 'Cédula');
+          const iCor = headers.findIndex(h => h === 'Correo');
+          const iCon = headers.findIndex(h => h === 'Contacto');
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',').map(c => c.replace(/"/g,'').trim());
+            if (iCed >= 0 && cols[iCed] === cedula)   { showToast('⚠️ Ya existe un registro con esa cédula.');            btn.disabled=false; btn.textContent='Enviar inscripción'; return; }
+            if (iCor >= 0 && cols[iCor] === correo)   { showToast('⚠️ Ya existe un registro con ese correo.');             btn.disabled=false; btn.textContent='Enviar inscripción'; return; }
+            if (iCon >= 0 && cols[iCon] === contacto) { showToast('⚠️ Ya existe un registro con ese número de contacto.'); btn.disabled=false; btn.textContent='Enviar inscripción'; return; }
+          }
+        }
+      } catch(err) { /* Si no se puede verificar, permite continuar */ }
+
+      btn.textContent = 'Enviando...';
+      const data = {
+        nombres:   document.getElementById('nombres').value.trim(),
+        apellidos: document.getElementById('apellidos').value.trim(),
+        cedula, correo, contacto,
+        rol:       document.getElementById('rol').value.trim(),
+        municipio: document.getElementById('municipio').value,
+        fechaRegistro: new Date().toLocaleString('es-CO')
+      };
+      try {
+        await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        showToast('✓ Inscripción enviada correctamente');
+        setTimeout(() => { window.location.href = 'gracias.html'; }, 1500);
+      } catch (err) {
+        showToast('Error al enviar. Intenta de nuevo.');
+        btn.disabled = false; btn.textContent = 'Enviar inscripción';
+      }
+    });;
+  </script>
+</body>
+</html>
